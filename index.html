@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Issue Reporting Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Civic Issue Reporting Portal</h1>
+    <p>Report potholes, garbage, water leaks, and broken streetlights.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Common Civic Issues</h2>
+      <p>Residents can report problems such as:</p>
+
+      <div class="issue-content">
+        <div>
+          <ul>
+            <li>Potholes and damaged roads</li>
+            <li>Garbage that needs collection</li>
+            <li>Water leaks</li>
+            <li>Broken streetlights</li>
+          </ul>
+
+          <p class="links">
+            <a href="#report-form">Go to the complaint form</a>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+              Government information
+            </a>
+          </p>
+        </div>
+
+        <img
+          src="road.png"
+          alt="A pothole in a road"
+          class="issue-image"
+        >
+      </div>
+    </section>
+
+    <section class="card" id="report-form">
+      <h2>Report an Issue</h2>
+
+      <form id="complaint-form">
+        <label for="name">Your name</label>
+        <input id="name" type="text" required>
+
+        <label for="category">Issue category</label>
+        <select id="category" required>
+          <option value="">Choose a category</option>
+          <option value="Pothole">Pothole</option>
+          <option value="Garbage">Garbage</option>
+          <option value="Water leakage">Water leakage</option>
+          <option value="Streetlight">Streetlight</option>
+        </select>
+
+        <label for="location">Issue location</label>
+        <input id="location" type="text" placeholder="Street or area" required>
+
+        <label for="description">Describe the issue</label>
+        <textarea id="description" rows="4" required></textarea>
+
+        <label for="photo">Choose a complaint photo</label>
+        <input id="photo" type="file" accept="image/*">
+
+        <img
+          id="photo-preview"
+          class="photo-preview"
+          alt="Preview of the selected complaint photo"
+          hidden
+        >
+
+        <button type="submit">Submit Report</button>
+      </form>
+
+      <p class="note">
+        This is a class demonstration. Reports are saved only in this browser
+        and are not sent to a municipal office.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Track Complaints</h2>
+
+      <form id="tracking-form" class="tracking-form">
+        <div>
+          <label for="tracking-id">Enter a complaint ID</label>
+          <input
+            id="tracking-id"
+            type="text"
+            placeholder="Example: CIV-1001"
+            required
+          >
+        </div>
+
+        <button type="submit">Check Status</button>
+      </form>
+
+      <p id="tracking-result" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Issue</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="complaint-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Civic Issue Reporting Portal — Student Project
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
